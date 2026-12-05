@@ -1,6 +1,6 @@
 package dev.slne.surf.duels.paper.match
 
-import com.github.shynixn.mccoroutine.folia.launch
+import dev.slne.surf.duels.paper.util.launch
 import dev.slne.surf.duels.core.common.model.MatchOutcome
 import dev.slne.surf.duels.core.common.model.MatchResult
 import dev.slne.surf.duels.core.common.service.DuelsMatchDataService

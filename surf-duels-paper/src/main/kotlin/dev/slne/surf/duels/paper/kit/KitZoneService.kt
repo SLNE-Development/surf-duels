@@ -1,6 +1,6 @@
 package dev.slne.surf.duels.paper.kit
 
-import com.github.shynixn.mccoroutine.folia.launch
+import dev.slne.surf.duels.paper.util.launch
 import dev.slne.surf.duels.core.common.model.CustomKit
 import dev.slne.surf.duels.core.common.model.DuelMode
 import dev.slne.surf.duels.core.common.service.DuelsPlayerDataService

@@ -1,6 +1,6 @@
 package dev.slne.surf.duels.paper.arena
 
-import com.github.shynixn.mccoroutine.folia.launch
+import dev.slne.surf.duels.paper.util.launch
 import dev.slne.surf.duels.core.common.model.ArenaDefinition
 import dev.slne.surf.duels.core.common.model.ArenaPosition
 import dev.slne.surf.duels.core.common.model.ModeRules

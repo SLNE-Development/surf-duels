@@ -1,6 +1,6 @@
 package dev.slne.surf.duels.paper.command
 
-import com.github.shynixn.mccoroutine.folia.launch
+import dev.slne.surf.duels.paper.util.launch
 import dev.jorel.commandapi.arguments.ArgumentSuggestions
 import dev.jorel.commandapi.kotlindsl.*
 import dev.slne.surf.duels.api.match.MatchType

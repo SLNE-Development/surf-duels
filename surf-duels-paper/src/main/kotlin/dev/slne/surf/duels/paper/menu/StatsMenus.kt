@@ -1,6 +1,6 @@
 package dev.slne.surf.duels.paper.menu
 
-import com.github.shynixn.mccoroutine.folia.launch
+import dev.slne.surf.duels.paper.util.launch
 import dev.slne.surf.duels.api.match.MatchType
 import dev.slne.surf.duels.core.common.model.MatchHistoryEntry
 import dev.slne.surf.duels.core.common.model.PlayerProfile

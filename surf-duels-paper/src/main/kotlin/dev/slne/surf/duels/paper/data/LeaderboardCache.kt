@@ -1,6 +1,6 @@
 package dev.slne.surf.duels.paper.data
 
-import com.github.shynixn.mccoroutine.folia.launch
+import dev.slne.surf.duels.paper.util.launch
 import dev.slne.surf.duels.core.common.model.Leaderboard
 import dev.slne.surf.duels.core.common.model.LeaderboardEntry
 import dev.slne.surf.duels.core.common.model.LeaderboardKey
