@@ -1,0 +1,374 @@
+# Texts of surf-duels (surf-core docs/translations.md). Keys: duels.<area>.<name>.
+
+# Match types
+duels.match-type.ranked: 'Ranked'
+duels.match-type.unranked: 'Unranked'
+duels.match-type.challenge: 'Herausforderung'
+
+# Why a player cannot do something right now
+duels.busy.self.loading: '<error-prefix/><error>Deine Daten werden noch geladen.</error>'
+duels.busy.self.match: '<error-prefix/><error>Du bist in einem Match.</error>'
+duels.busy.self.spectating: '<error-prefix/><error>Du schaust gerade ein Match an.</error>'
+duels.busy.self.kit-editor: '<error-prefix/><error>Du bist im Kit-Editor.</error>'
+duels.busy.self.arena-edit: '<error-prefix/><error>Du bearbeitest gerade eine Arena.</error>'
+duels.busy.self.queue: '<error-prefix/><error>Du bist in einer Warteschlange.</error>'
+duels.busy.other.loading: '<error-prefix/><var>{player}</var><error> ist noch nicht bereit.</error>'
+duels.busy.other.match: '<error-prefix/><var>{player}</var><error> ist in einem Match.</error>'
+duels.busy.other.spectating: '<error-prefix/><var>{player}</var><error> schaut gerade ein Match an.</error>'
+duels.busy.other.kit-editor: '<error-prefix/><var>{player}</var><error> ist im Kit-Editor.</error>'
+duels.busy.other.arena-edit: '<error-prefix/><var>{player}</var><error> bearbeitet eine Arena.</error>'
+duels.busy.other.queue: '<error-prefix/><var>{player}</var><error> ist in einer Warteschlange.</error>'
+
+# Queue menu
+duels.menu.queue.title: '{type} · Modus wählen'
+duels.menu.queue.help-name: '<primary><bold>Wie funktioniert die Queue?</bold></primary>'
+duels.menu.queue.help-lore-ranked: "<info>Wähle einen Modus und warte kurz.</info>\n<info>Du triffst auf einen Gegner mit ähnlicher Elo.</info>\n<info>Je länger du wartest, desto größer wird</info>\n<info>der erlaubte Elo-Abstand.</info>\n\n<note>Siege bringen Elo, Niederlagen kosten Elo.</note>"
+duels.menu.queue.help-lore-unranked: "<info>Wähle einen Modus und warte kurz.</info>\n<info>Unranked hat eine versteckte Wertung:</info>\n<info>Du triffst auf passende Gegner, aber</info>\n<info>deine Ranked-Elo bleibt unverändert.</info>"
+duels.menu.queue.mode-name: '<primary><bold>{mode}</bold></primary>'
+duels.menu.queue.mode-name-active: '<primary><bold>{mode}</bold></primary><success> ✔</success>'
+duels.menu.queue.mode-lore-ranked: "<info>Tier: </info>{tier}\n<info>Elo: </info><var>{elo}</var>\n<info>Siege: </info><var>{wins}</var><spacer> / Niederlagen: {losses}</spacer>\n<info>Suchen gerade: </info><var>{waiting}</var>\n\n<spacer>Klicke zum Suchen</spacer>"
+duels.menu.queue.mode-lore-ranked-active: "<info>Tier: </info>{tier}\n<info>Elo: </info><var>{elo}</var>\n<info>Siege: </info><var>{wins}</var><spacer> / Niederlagen: {losses}</spacer>\n<info>Suchen gerade: </info><var>{waiting}</var>\n\n<spacer>Klicke zum Verlassen</spacer>"
+duels.menu.queue.mode-lore-unranked: "<info>Suchen gerade: </info><var>{waiting}</var>\n\n<spacer>Klicke zum Suchen</spacer>"
+duels.menu.queue.mode-lore-unranked-active: "<info>Suchen gerade: </info><var>{waiting}</var>\n\n<spacer>Klicke zum Verlassen</spacer>"
+duels.menu.queue.empty: '<error>Keine Modi verfügbar</error>'
+
+# Challenge menus
+duels.menu.challenge-kit.title: '{player} herausfordern · Kit'
+duels.menu.challenge-kit.target-name: '<primary><bold>{player}</bold></primary>'
+duels.menu.challenge-kit.target-lore: "<info>Wähle das Kit für das Duel.</info>\n<info>Oben: Server-Kits. Unten: deine eigenen Kits.</info>"
+duels.menu.challenge-kit.mode-name: '<primary><bold>{mode}</bold></primary>'
+duels.menu.challenge-kit.mode-lore: "<info>Server-Kit</info>\n\n<spacer>Klicke zum Auswählen</spacer>"
+duels.menu.challenge-kit.own-name: '<var><bold>{kit}</bold></var>'
+duels.menu.challenge-kit.own-lore: "<info>Eigenes Kit, Slot </info><var>{slot}</var>\n<info>Regeln: </info><var>{rules}</var>\n\n<spacer>Klicke zum Auswählen</spacer>"
+duels.menu.challenge-kit.no-own-name: '<note>Noch keine eigenen Kits</note>'
+duels.menu.challenge-kit.no-own-lore: "<info>Baue dir im Kit-Editor-Gebäude</info>\n<info>ein eigenes Kit und speichere es.</info>\n<info>Es erscheint dann hier.</info>"
+duels.menu.challenge-options.title: '{player} herausfordern'
+duels.menu.challenge-options.kit-name: '<primary><bold>{kit}</bold></primary>'
+duels.menu.challenge-options.kit-lore: "<info>Regeln: </info><var>{rules}</var>\n\n<spacer>Klicke für ein anderes Kit</spacer>"
+duels.menu.challenge-options.rounds-name: '<primary><bold>First to {rounds}</bold></primary>'
+duels.menu.challenge-options.rounds-lore: "<info>Wer zuerst {rounds} Runden gewinnt</info>\n\n<spacer>Klicke zum Ändern (1, 3, 5)</spacer>"
+duels.menu.challenge-options.arena-name: '<primary><bold>{arena}</bold></primary>'
+duels.menu.challenge-options.arena-random: '<primary><bold>Zufällige Arena</bold></primary>'
+duels.menu.challenge-options.arena-lore: "<info>{count, plural, one {# passende Arena} other {# passende Arenen}}</info>\n\n<spacer>Klicke zum Wechseln</spacer>"
+duels.menu.challenge-options.send-name: '<success><bold>Herausfordern</bold></success>'
+duels.menu.challenge-options.send-lore: '<info>Schickt die Herausforderung an </info><var>{player}</var>'
+
+# Stats, history and snapshot menus
+duels.menu.stats.title: 'Statistiken · {player}'
+duels.menu.stats.player-name: '<primary><bold>{player}</bold></primary>'
+duels.menu.stats.player-lore: "<info>Globales Tier: </info>{tier}\n<info>Globale Elo: </info><var>{elo}</var>\n<info>Ranked-Siege: </info><var>{wins}</var>\n<info>Winstreak: </info><var>{streak}</var><spacer> (beste {best})</spacer>\n<info>Duels gespielt: </info><var>{played}</var>\n\n<note>Die globale Elo ist der Schnitt</note>\n<note>aller platzierten Modi.</note>"
+duels.menu.stats.mode-name: '<primary><bold>{mode}</bold></primary><spacer> · </spacer>{tier}'
+duels.menu.stats.mode-lore-placed: "<info>Elo: </info><var>{elo}</var>\n<info>Siege: </info><var>{wins}</var><spacer> / Niederlagen: {losses}</spacer>\n<info>Winstreak: </info><var>{streak}</var><spacer> (beste {best})</spacer>"
+duels.menu.stats.mode-lore-placement: "<info>Placement: </info><var>{games}/{total}</var>\n<info>Siege: </info><var>{wins}</var><spacer> / Niederlagen: {losses}</spacer>\n\n<note>Nach den Placement-Matches</note>\n<note>bekommst du ein Tier.</note>"
+duels.menu.stats.history-name: '<primary><bold>Match-Historie</bold></primary>'
+duels.menu.stats.history-lore: '<spacer>Klicke zum Öffnen</spacer>'
+duels.menu.history.title: 'Historie · {player}'
+duels.menu.history.empty-name: '<info>Noch keine Matches</info>'
+duels.menu.history.empty-lore: '<note>Hier stehen deine letzten Duels.</note>'
+duels.menu.history.entry-won: '<success><bold>Sieg</bold></success><spacer> gegen </spacer><var>{opponents}</var>'
+duels.menu.history.entry-lost: '<error><bold>Niederlage</bold></error><spacer> gegen </spacer><var>{opponents}</var>'
+duels.menu.history.entry-lore: "<info>Kit: </info><var>{kit}</var>\n<info>Typ: </info>{type}\n<info>Runden: </info><var>{own} : {other}</var>\n<info>Arena: </info><var>{arena}</var>{elo}{forfeit}\n<spacer>{date}</spacer>"
+duels.menu.history.entry-elo: "\n<info>Elo: </info><var>{elo}</var><spacer> ({change})</spacer>"
+duels.menu.history.entry-forfeit: "\n<spacer>Aufgegeben</spacer>"
+duels.menu.snapshot.title: 'Inventar · {player}'
+duels.menu.snapshot.health-name: '<primary>Leben: </primary><var>{health} ❤</var>'
+duels.menu.snapshot.health-lore: "<info>Hunger: </info><var>{food}</var>\n<info>Heiltränke: </info><var>{potions}</var>\n<info>Enderperlen: </info><var>{pearls}</var>\n<info>Goldene Äpfel: </info><var>{apples}</var>\n<info>Totems: </info><var>{totems}</var>"
+duels.menu.snapshot.effects-name: '<primary>Effekte</primary>'
+duels.menu.snapshot.effects-none: '<info>Keine</info>'
+duels.menu.snapshot.effect-entry: '<var>{effect}</var><spacer> {level} · {seconds}s</spacer>'
+duels.history.load-failed: '<error-prefix/><error>Die Historie konnte nicht geladen werden.</error>'
+
+# Shared words
+duels.common.yes: 'ja'
+duels.common.no: 'nein'
+
+# Kit menus
+duels.menu.kits.title: 'Kits'
+duels.menu.kits.layouts-name: '<primary><bold>Layouts</bold></primary>'
+duels.menu.kits.layouts-lore: "<info>Ordne die Server-Kits so an, wie du willst.</info>\n<info>Dein Layout gilt in allen Queues.</info>\n\n<spacer>Klicke zum Öffnen</spacer>"
+duels.menu.kits.own-name: '<primary><bold>Eigene Kits</bold></primary>'
+duels.menu.kits.own-lore: "<info>Deine Kits ansehen. Bauen und speichern</info>\n<info>kannst du sie im Kit-Editor-Gebäude.</info>\n\n<spacer>Klicke zum Öffnen</spacer>"
+duels.menu.kits.help-name: '<primary><bold>Was ist der Unterschied?</bold></primary>'
+duels.menu.kits.help-lore: "<primary>Layouts:</primary><info> Server-Kits umsortieren.</info>\n<info>Die Items bleiben gleich, nur die Slots ändern sich.</info>\n\n<primary>Eigene Kits:</primary><info> komplett selbst gebaut,</info>\n<info>nur für Herausforderungen.</info>"
+duels.menu.kit-slots.title: 'Eigene Kits'
+duels.menu.kit-slots.locked-name: '<error>Slot {slot} gesperrt</error>'
+duels.menu.kit-slots.locked-lore: '<info>Mehr Slots gibt es mit Premium.</info>'
+duels.menu.kit-slots.locked-lore-kit: "<info>Enthält </info><var>{kit}</var>\n<info>Mehr Slots gibt es mit Premium.</info>\n\n<spacer>Shift + Rechtsklick: löschen</spacer>"
+duels.menu.kit-slots.empty-name: '<spacer>Slot {slot} · leer</spacer>'
+duels.menu.kit-slots.empty-lore: "<info>Speichern kannst du im Kit-Editor-Gebäude.</info>"
+duels.menu.kit-slots.empty-lore-zone: "<spacer>Linksklick: aktuelles Inventar speichern</spacer>"
+duels.menu.kit-slots.kit-name: '<var><bold>{kit}</bold></var>'
+duels.menu.kit-slots.kit-lore: "<info>Slot {slot}</info>\n<info>Regeln: </info><var>{rules}</var>\n<info>Geändert: </info><var>{date}</var>\n\n<spacer>Linksklick: ansehen</spacer>\n<spacer>Shift + Rechtsklick: löschen</spacer>"
+duels.menu.kit-slots.kit-lore-zone: "<info>Slot {slot}</info>\n<info>Regeln: </info><var>{rules}</var>\n<info>Geändert: </info><var>{date}</var>\n\n<spacer>Linksklick: überschreiben</spacer>\n<spacer>Rechtsklick: laden</spacer>\n<spacer>Shift + Rechtsklick: löschen</spacer>"
+duels.menu.kit-slots.info-name: '<primary><bold>Kit-Slots: {slots}</bold></primary>'
+duels.menu.kit-slots.info-lore: "<info>Umbenennen: </info><var>/kit rename \\<slot> \\<name></var>\n<info>Eigene Kits spielst du in Herausforderungen.</info>"
+duels.menu.kit-slots.info-lore-zone: "<info>Umbenennen: </info><var>/kit rename \\<slot> \\<name></var>\n<info>Menü öffnen: Schleichen + F oder /kit</info>"
+duels.menu.base-mode.title: 'Regeln für Slot {slot}'
+duels.menu.base-mode.help-name: '<primary><bold>Welche Regeln?</bold></primary>'
+duels.menu.base-mode.help-lore: "<info>Dein Kit wird mit den Regeln dieses</info>\n<info>Modus gespielt: Bauen, Explosionen,</info>\n<info>Regeneration und die passenden Arenen.</info>"
+duels.menu.base-mode.mode-name: '<primary><bold>{mode}</bold></primary>'
+duels.menu.base-mode.mode-name-current: '<primary><bold>{mode}</bold></primary><success> ✔</success>'
+duels.menu.base-mode.mode-lore: "<info>Bauen: </info><var>{build}</var>\n<info>Abbauen: </info><var>{break}</var>\n<info>Explosionen: </info><var>{explosions}</var>\n<info>Regeneration: </info><var>{regeneration}</var>\n\n<spacer>Klicke zum Speichern mit diesen Regeln</spacer>"
+duels.menu.base-mode.break-placed: 'nur Platziertes'
+duels.menu.kit-preview.title: 'Kit · {kit}'
+duels.menu.layouts.title: 'Layouts · Modus wählen'
+duels.menu.layouts.help-name: '<primary><bold>Layouts</bold></primary>'
+duels.menu.layouts.help-lore: "<info>Wähle einen Modus und verschiebe die Items</info>\n<info>dorthin, wo du sie im Kampf haben willst.</info>"
+duels.menu.layouts.mode-name: '<primary><bold>{mode}</bold></primary>'
+duels.menu.layouts.mode-lore-custom: "<success>Eigenes Layout gespeichert</success>\n\n<spacer>Klicke zum Bearbeiten</spacer>"
+duels.menu.layouts.mode-lore-default: "<info>Standard-Layout</info>\n\n<spacer>Klicke zum Bearbeiten</spacer>"
+duels.menu.layout-editor.title: 'Layout · {mode}'
+duels.menu.layout-editor.save-name: '<success><bold>Speichern</bold></success>'
+duels.menu.layout-editor.save-lore: '<info>Gilt ab dem nächsten Match.</info>'
+duels.menu.layout-editor.reset-name: '<warning><bold>Zurücksetzen</bold></warning>'
+duels.menu.layout-editor.reset-lore: '<info>Stellt das Standard-Layout her (noch nicht gespeichert)</info>'
+duels.menu.layout-editor.help-name: '<primary><bold>So geht''s</bold></primary>'
+duels.menu.layout-editor.help-lore: "<info>Oben: dein Inventar. Unterste Reihe: Hotbar.</info>\n<info>Klicke ein Item an und lege es woanders ab.</info>\n<info>Dann auf Speichern.</info>"
+duels.menu.layout-editor.cancel-name: '<error><bold>Abbrechen</bold></error>'
+duels.layout.cursor-not-empty: '<error-prefix/><error>Lege zuerst das Item ab, das du gerade hältst.</error>'
+duels.layout.invalid: '<error-prefix/><error>Das Layout ist ungültig, bitte versuche es erneut.</error>'
+duels.layout.save-failed: '<error-prefix/><error>Das Layout konnte nicht gespeichert werden.</error>'
+duels.layout.saved: '<success-prefix/><success>Layout für </success><var>{mode}</var><success> gespeichert.</success>'
+
+# Challenges (/duel, right click on a player)
+duels.challenge.self: '<error-prefix/><error>Du kannst dich nicht selbst herausfordern.</error>'
+duels.challenge.disabled: '<error-prefix/><var>{player}</var><error> nimmt keine Herausforderungen an.</error>'
+duels.challenge.sent: '<success-prefix/><success>Du hast </success><var>{player}</var><success> zu einem Duel in </success><var>{kit}</var><success> herausgefordert. Die Anfrage gilt {seconds} Sekunden.</success>'
+duels.challenge.received: '<info-prefix/><var>{player}</var><info> fordert dich heraus: </info><var>{kit}</var><spacer> (First to {rounds})</spacer>'
+duels.challenge.received-arena: '<info-prefix/><var>{player}</var><info> fordert dich heraus: </info><var>{kit}</var><spacer> (First to {rounds}, Arena {arena})</spacer>'
+duels.challenge.buttons: '<spacer>  » </spacer>{accept} {deny} {preview}'
+duels.challenge.accept-button: '<success>[Annehmen]</success>'
+duels.challenge.accept-hover: '<info>Herausforderung annehmen</info>'
+duels.challenge.deny-button: '<error>[Ablehnen]</error>'
+duels.challenge.deny-hover: '<info>Herausforderung ablehnen</info>'
+duels.challenge.preview-button: '<primary>[Kit ansehen]</primary>'
+duels.challenge.preview-hover: '<info>Den Inhalt des Kits ansehen</info>'
+duels.challenge.none: '<error-prefix/><error>Du hast keine offene Herausforderung von </error><var>{player}</var><error>.</error>'
+duels.challenge.other-busy: '<error-prefix/><var>{player}</var><error> ist gerade beschäftigt.</error>'
+duels.challenge.kit-gone-target: '<error-prefix/><error>Das Kit dieser Herausforderung gibt es nicht mehr.</error>'
+duels.challenge.kit-gone-sender: '<error-prefix/><error>Das Kit deiner Herausforderung gibt es nicht mehr.</error>'
+duels.challenge.no-arena: '<error-prefix/><error>Das Match konnte nicht gestartet werden: keine passende Arena frei.</error>'
+duels.challenge.denied-target: '<info-prefix/><info>Du hast die Herausforderung von </info><var>{player}</var><info> abgelehnt.</info>'
+duels.challenge.denied-sender: '<info-prefix/><var>{player}</var><info> hat deine Herausforderung abgelehnt.</info>'
+duels.challenge.no-base-mode: '<error-prefix/><error>Es gibt keinen Modus, mit dessen Regeln das Kit gespielt werden kann.</error>'
+duels.challenge.target-offline: '<error-prefix/><var>{player}</var><error> ist nicht mehr online.</error>'
+duels.challenge.preview-expired: '<error-prefix/><error>Diese Herausforderung gibt es nicht mehr.</error>'
+duels.rematch.expired: '<error-prefix/><error>Für dieses Match ist kein Rematch mehr möglich.</error>'
+duels.rematch.opponent-offline: '<error-prefix/><error>Dein Gegner ist nicht mehr online.</error>'
+
+# Kit editor (creative zone)
+duels.kit-zone.entered: "<info-prefix/><info>Du bist im </info><var>Kit-Editor</var><info>: hier hast du Kreativmodus.</info>\n<info-prefix/><info>Stell dein Inventar zusammen und speichere es mit </info><var>Schleichen + F</var><info> oder </info><var>/kit</var><info>. Beim Verlassen wird das Inventar geleert.</info>"
+duels.kit-zone.save-outside: '<error-prefix/><error>Kits kannst du nur im Kit-Editor speichern.</error>'
+duels.kit-zone.load-outside: '<error-prefix/><error>Kits kannst du nur im Kit-Editor laden.</error>'
+duels.kit-zone.slot-out-of-range: '<error-prefix/><error>{slots, plural, one {Du hast nur # Kit-Slot.} other {Du hast nur # Kit-Slots.}}</error>'
+duels.kit-zone.empty-inventory: '<error-prefix/><error>Dein Inventar ist leer.</error>'
+duels.kit-zone.invalid: '<error-prefix/><error>Das Kit kann nicht gespeichert werden:</error>'
+duels.kit-zone.invalid-more: '<spacer> ... und {count} weitere</spacer>'
+duels.kit-zone.save-failed: '<error-prefix/><error>Das Kit konnte nicht gespeichert werden. Versuche es später erneut.</error>'
+duels.kit-zone.saved: '<success-prefix/><success>Kit </success><var>{kit}</var><success> in Slot {slot} gespeichert</success><spacer> (Regeln: {rules})</spacer>'
+duels.kit-zone.slot-empty: '<error-prefix/><error>Slot {slot} ist leer.</error>'
+duels.kit-zone.slot-locked: '<error-prefix/><error>Dieser Slot ist gesperrt.</error>'
+duels.kit-zone.loaded: '<info-prefix/><info>Kit </info><var>{kit}</var><info> geladen.</info>'
+duels.kit-zone.delete-failed: '<error-prefix/><error>Das Kit konnte nicht gelöscht werden.</error>'
+duels.kit-zone.deleted: '<info-prefix/><info>Kit </info><var>{kit}</var><info> gelöscht.</info>'
+duels.kit-zone.rename-failed: '<error-prefix/><error>Das Kit konnte nicht umbenannt werden.</error>'
+duels.kit-zone.renamed: '<success-prefix/><success>Kit heißt jetzt </success><var>{kit}</var><success>.</success>'
+duels.kit.problem.blacklisted: '<spacer> - </spacer><error>Slot {slot} (</error>{item}<error>) ist nicht erlaubt.</error>'
+duels.kit.problem.stack: '<spacer> - </spacer><error>Slot {slot} (</error>{item}<error>): Stapel ist größer als {max}.</error>'
+duels.kit.problem.enchant-level: '<spacer> - </spacer><error>Slot {slot} (</error>{item}<error>): </error>{enchantment}<error> {level} ist über dem Maximum {max}.</error>'
+duels.kit.problem.enchant-item: '<spacer> - </spacer><error>Slot {slot} (</error>{item}<error>): </error>{enchantment}<error> passt nicht auf dieses Item.</error>'
+duels.kit.problem.enchant-conflict: '<spacer> - </spacer><error>Slot {slot} (</error>{item}<error>): </error>{first}<error> und </error>{second}<error> schließen sich aus.</error>'
+duels.kit.problem.data: '<spacer> - </spacer><error>Slot {slot} (</error>{item}<error>) hat veränderte Daten ({data}).</error>'
+
+# Matches
+duels.match.found: '<success-prefix/><success>Match gefunden: </success><var>{kit}</var><success> gegen </success><var>{opponent}</var><spacer> (</spacer>{type}<spacer>, First to {rounds})</spacer>'
+duels.match.countdown-subtitle: '<spacer>Runde {round} · {arena}</spacer>'
+duels.match.fight-title: '<error><bold>Kämpft!</bold></error>'
+duels.match.time-up: '<warning-prefix/><warning>Die Zeit ist abgelaufen.</warning>'
+duels.match.tie: '<info-prefix/><info>Gleichstand, die Runde wird wiederholt.</info>'
+duels.match.killed: '<info-prefix/><var>{player}</var><info> wurde von </info><var>{killer}</var><info> getötet</info><spacer> ({health} ❤)</spacer>'
+duels.match.died: '<info-prefix/><var>{player}</var><info> ist gestorben.</info>'
+duels.match.round-won-subtitle: '<spacer>gewinnt Runde {round} ({score})</spacer>'
+duels.match.left: '<info-prefix/><var>{player}</var><info> hat das Match verlassen.</info>'
+duels.match.aborted: '<error-prefix/><error>Das Match wurde abgebrochen: </error>{reason}'
+duels.match.abort-reason.no-arena: '<error>Es ist keine passende Arena verfügbar.</error>'
+duels.match.abort-reason.arena-failed: '<error>Die Arena konnte nicht geladen werden.</error>'
+duels.match.abort-reason.restart: '<error>Der Server wird neu gestartet.</error>'
+duels.match.abort-reason.admin: '<error>Ein Teammitglied hat das Match beendet.</error>'
+duels.match.won: '<success-prefix/><var>{winner}</var><success> hat das Match gewonnen</success><spacer> ({score})</spacer>'
+duels.match.won-forfeit: '<success-prefix/><var>{winner}</var><success> hat das Match gewonnen</success><spacer> ({score}, Aufgabe)</spacer>'
+duels.match.result.line: '<spacer>  » </spacer><var>{player}</var>{health}{elo} {inventory}'
+duels.match.result.health: '<spacer> {health} ❤</spacer>'
+duels.match.result.elo-pending: '<spacer> · Elo wird nachgetragen</spacer>'
+duels.match.result.elo-gain: '<spacer> · Elo {elo} </spacer><success>({change})</success>'
+duels.match.result.elo-loss: '<spacer> · Elo {elo} </spacer><error>({change})</error>'
+duels.match.result.inventory-button: '<primary>[Inventar]</primary>'
+duels.match.result.inventory-hover: '<info>Inventar am Ende des Matches ansehen</info>'
+duels.match.result.rematch-line: '<spacer>  » </spacer>{rematch}'
+duels.match.result.rematch-button: '<success>[Rematch]</success>'
+duels.match.result.rematch-hover: '<info>Den Gegner erneut herausfordern</info>'
+duels.match.late-booking: '<info-prefix/><info>Elo eines früheren Matches nachgetragen: </info><var>{elo}</var><spacer> ({change})</spacer>'
+duels.match.command-blocked: '<error-prefix/><error>Dieser Befehl ist im Match nicht erlaubt. Zum Aufgeben: </error><var>/leave</var>'
+
+# Lobby
+duels.lobby.profile-failed: '<error-prefix/><error>Deine Duels-Daten konnten nicht geladen werden. Bitte verbinde dich neu.</error>'
+duels.lobby.item.ranked-name: '<primary><bold>Ranked</bold></primary>'
+duels.lobby.item.ranked-lore: "<info>Gewertete Warteschlange:</info>\n<info>Elo gewinnen und im Tier aufsteigen.</info>\n\n<spacer>Rechtsklick zum Öffnen</spacer>"
+duels.lobby.item.unranked-name: '<primary><bold>Unranked</bold></primary>'
+duels.lobby.item.unranked-lore: "<info>Ungewertete Warteschlange:</info>\n<info>üben, ohne Elo zu verlieren.</info>\n\n<spacer>Rechtsklick zum Öffnen</spacer>"
+duels.lobby.item.kits-name: '<primary><bold>Kits</bold></primary>'
+duels.lobby.item.kits-lore: "<info>Eigene Kits und Layouts</info>\n\n<spacer>Rechtsklick zum Öffnen</spacer>"
+duels.lobby.item.guide-name: '<primary><bold>Anleitung</bold></primary>'
+duels.lobby.item.guide-lore: "<info>Alles über Duels zum Nachlesen.</info>\n<info>Oder frag die NPCs auf den Podesten!</info>\n\n<spacer>Rechtsklick zum Öffnen</spacer>"
+duels.lobby.item.stats-name: '<primary><bold>Statistiken</bold></primary>'
+duels.lobby.item.stats-lore: "<info>Elo, Tiers und Historie</info>\n\n<spacer>Rechtsklick zum Öffnen</spacer>"
+duels.lobby.item.leave-queue-name: '<error><bold>Warteschlange verlassen</bold></error>'
+duels.lobby.item.leave-queue-lore: "<info>Suche abbrechen</info>\n\n<spacer>Rechtsklick</spacer>"
+
+# Guide book and welcome
+duels.guide.welcome-new: "<info-prefix/><info>Willkommen bei </info><var>Duels</var><info>! Neu hier? </info>{guide}\n<info-prefix/><spacer>Klicke die NPCs auf den Podesten an: jeder erklärt dir einen Teil des Modus.</spacer>"
+duels.guide.welcome-back: '<info-prefix/><info>Willkommen zurück! </info>{guide}'
+duels.guide.button: '<primary>[Anleitung lesen]</primary>'
+duels.guide.button-hover: '<info>Erklärt Queues, Tiers, Kits und Herausforderungen</info>'
+duels.guide.title: 'Duels'
+duels.guide.tier-entry: '{tier}<dark>  ab {elo} Elo</dark>'
+duels.guide.tier-entry-lowest: '{tier}<dark>  darunter</dark>'
+duels.guide.page-1: "<primary><bold>Duels</bold></primary>\n\n<dark>1v1 PvP mit fairen Kits.</dark>\n\n<dark><bold>Inhalt:</bold></dark>\n<dark>2  Spielen\n3  Ranked & Tiers\n4  Tier-Liste\n5  Herausfordern\n6  Eigene Kits\n7  Layouts\n8  Befehle</dark>"
+duels.guide.page-2: "<primary><bold>Spielen</bold></primary>\n\n<dark>Klicke den Ranked- oder Unranked-NPC an (oder das Schwert in deiner Hotbar) und wähle einen Modus.\n\nDu wirst automatisch mit einem ähnlich starken Gegner gematcht. Jede Runde läuft in einer frischen Arena.</dark>"
+duels.guide.page-3: "<primary><bold>Ranked & Tiers</bold></primary>\n\n<dark>Ranked verändert deine Elo pro Modus. Nach {placements} Placement-Matches bekommst du ein Tier.\n\nUnranked hat eine versteckte Wertung: du triffst trotzdem auf passende Gegner, verlierst aber keine Elo.</dark>"
+duels.guide.page-4: "<primary><bold>Tier-Liste</bold></primary>\n\n{tiers}"
+duels.guide.page-5: "<primary><bold>Herausfordern</bold></primary>\n\n<dark>Rechtsklick auf einen Spieler in der Lobby oder /duel \\<Name>.\n\nWähle ein Kit (auch dein eigenes), die Runden und die Arena. Herausforderungen sind immer ungewertet.</dark>"
+duels.guide.page-6: "<primary><bold>Eigene Kits</bold></primary>\n\n<dark>Geh in das Kit-Editor-Gebäude: dort bist du im Kreativmodus. Stell dein Inventar zusammen und drücke Schleichen + F (oder /kit).\n\nDu hast {slots} Slots. Eigene Kits gibt es nur für Herausforderungen.</dark>"
+duels.guide.page-7: "<primary><bold>Layouts</bold></primary>\n\n<dark>Die Server-Kits kannst du umsortieren: Kits-NPC (oder Truhe in der Hotbar) → Layouts → Modus wählen.\n\nVerschiebe die Items und klicke auf Speichern. Dein Layout gilt in allen Queues.</dark>"
+duels.guide.page-8: "<primary><bold>Befehle</bold></primary>\n\n<dark>/queue \\<Modus> [ranked]\n/queue leave\n/duel \\<Spieler>\n/leave\n/kit\n/spectate \\<Spieler>\n/duels stats [Spieler]\n/duels history\n/duels toggle</dark>"
+
+# Lobby NPCs: name tags and explanations
+duels.npc.click-to-open: '<spacer>» Rechtsklick «</spacer>'
+duels.npc.click-to-learn: '<spacer>» Rechtsklick für Infos «</spacer>'
+duels.npc.tier-entry: '<spacer>  </spacer>{tier}<info>  ab </info><var>{elo}</var><info> Elo</info>'
+duels.npc.tier-entry-lowest: '<spacer>  </spacer>{tier}<info>  alles darunter</info>'
+duels.npc.ranked.title: '<primary><bold>⚔ Ranked</bold></primary>'
+duels.npc.ranked.hint: '<info>Gewertet spielen und im Tier aufsteigen</info>'
+duels.npc.unranked.title: '<primary><bold>🗡 Unranked</bold></primary>'
+duels.npc.unranked.hint: '<info>Locker üben, ohne Elo zu verlieren</info>'
+duels.npc.kits.title: '<primary><bold>🎒 Kits</bold></primary>'
+duels.npc.kits.hint: '<info>Layouts anpassen und eigene Kits ansehen</info>'
+duels.npc.info.title: '<primary><bold>📖 Anleitung</bold></primary>'
+duels.npc.info.hint: '<info>Das ganze Handbuch als Buch</info>'
+duels.npc.stats.title: '<primary><bold>🏆 Statistiken</bold></primary>'
+duels.npc.stats.hint: '<info>Deine Elo, Tiers und Matches</info>'
+duels.npc.info-welcome.title: '<primary><bold>❓ Willkommen!</bold></primary>'
+duels.npc.info-welcome.hint: '<info>Was ist Duels?</info>'
+duels.npc.info-welcome.text: "<info-prefix/><primary><bold>Willkommen bei Duels!</bold></primary>\n<info-prefix/><info>Hier kämpfst du 1 gegen 1 mit festen Kits. Jede Runde findet in einer frischen Arena statt.</info>\n<info-prefix/><info>Rund um den Spawn stehen NPCs auf Podesten. Jeder erklärt dir einen Teil des Modus, klick sie einfach an.</info>\n<info-prefix/><info>Losspielen: </info><var>Ranked</var><info> oder </info><var>Unranked</var><info> NPC direkt vor dir, oder das Schwert in deiner Hotbar.</info>"
+duels.npc.info-queue.title: '<primary><bold>❓ Warteschlangen</bold></primary>'
+duels.npc.info-queue.hint: '<info>Wie finde ich einen Gegner?</info>'
+duels.npc.info-queue.text: "<info-prefix/><primary><bold>Warteschlangen</bold></primary>\n<info-prefix/><info>Wähle bei Ranked oder Unranked einen Modus. Du wartest, bis ein Gegner mit ähnlicher Wertung da ist.</info>\n<info-prefix/><info>Je länger du wartest, desto größer wird der erlaubte Abstand: niemand wartet ewig.</info>\n<info-prefix/><info>Abbrechen: rotes Glas in der Hotbar oder </info><var>/queue leave</var><info>.</info>"
+duels.npc.info-hidden-elo.title: '<primary><bold>❓ Versteckte Wertung</bold></primary>'
+duels.npc.info-hidden-elo.hint: '<info>Wie funktioniert Unranked?</info>'
+duels.npc.info-hidden-elo.text: "<info-prefix/><primary><bold>Unranked und die versteckte Wertung</bold></primary>\n<info-prefix/><info>Auch Unranked merkt sich, wie gut du bist, aber unsichtbar.</info>\n<info-prefix/><info>So treffen Profis nicht auf Anfänger, und deine Ranked-Elo bleibt trotzdem unberührt.</info>\n<info-prefix/><info>Perfekt zum Üben neuer Modi.</info>"
+duels.npc.info-elo.title: '<primary><bold>❓ Elo</bold></primary>'
+duels.npc.info-elo.hint: '<info>Wie bekomme ich Punkte?</info>'
+duels.npc.info-elo.text: "<info-prefix/><primary><bold>Elo</bold></primary>\n<info-prefix/><info>Jeder Modus hat eine eigene Elo. Du startest bei 1000.</info>\n<info-prefix/><info>Ein Sieg gegen einen Stärkeren bringt viel, gegen einen Schwächeren wenig. Niederlagen kosten Punkte.</info>\n<info-prefix/><info>Die ersten </info><var>{placements}</var><info> Matches sind Placement-Matches: dort ändert sich deine Elo stärker, danach bekommst du ein Tier.</info>"
+duels.npc.info-tiers.title: '<primary><bold>❓ Tiers</bold></primary>'
+duels.npc.info-tiers.hint: '<info>LT3 bis HT1</info>'
+duels.npc.info-tiers.text: "<info-prefix/><primary><bold>Tiers</bold></primary>\n<info-prefix/><info>Dein Tier zeigt, wie gut du in einem Modus bist. LT = Low Tier, MT = Medium Tier, HT = High Tier, 1 ist jeweils das Beste:</info>\n{tiers}\n<info-prefix/><info>Dein bestes Tier steht neben deinem Namen in der Tab-Liste.</info>"
+duels.npc.info-leaderboards.title: '<primary><bold>❓ Bestenlisten</bold></primary>'
+duels.npc.info-leaderboards.hint: '<info>Wer ist der Beste?</info>'
+duels.npc.info-leaderboards.text: "<info-prefix/><primary><bold>Bestenlisten</bold></primary>\n<info-prefix/><info>An den Wänden siehst du die Top 10: globale Elo, Elo pro Modus, Siege und Winstreaks.</info>\n<info-prefix/><info>Die Listen werden jede Minute aktualisiert. Nur Ranked-Matches zählen.</info>"
+duels.npc.info-challenge.title: '<primary><bold>❓ Herausfordern</bold></primary>'
+duels.npc.info-challenge.hint: '<info>Gegen Freunde spielen</info>'
+duels.npc.info-challenge.text: "<info-prefix/><primary><bold>Herausfordern</bold></primary>\n<info-prefix/><info>Rechtsklick auf einen Spieler in der Lobby oder </info><var>/duel \\<Name></var><info>.</info>\n<info-prefix/><info>Du wählst Kit (Server-Kit oder dein eigenes), Runden und Arena. Die Anfrage gilt {challenge-seconds} Sekunden.</info>\n<info-prefix/><info>Herausforderungen sind nie gewertet. Keine Lust auf Anfragen? </info><var>/duels toggle</var>"
+duels.npc.info-kit-editor.title: '<primary><bold>❓ Kit-Editor</bold></primary>'
+duels.npc.info-kit-editor.hint: '<info>Eigene Kits bauen</info>'
+duels.npc.info-kit-editor.text: "<info-prefix/><primary><bold>Der Kit-Editor</bold></primary>\n<info-prefix/><info>Im Gebäude hinter mir bist du im Kreativmodus. Nimm dir alles, was du brauchst.</info>\n<info-prefix/><info>Speichern: </info><var>Schleichen + F</var><info> oder </info><var>/kit</var><info>, dann einen Slot anklicken und die Regeln wählen.</info>\n<info-prefix/><info>Erlaubt ist alles, was es auch in Vanilla gibt. Beim Verlassen wird dein Inventar geleert.</info>"
+duels.npc.info-kit-slots.title: '<primary><bold>❓ Kit-Slots</bold></primary>'
+duels.npc.info-kit-slots.hint: '<info>Wie viele Kits kann ich speichern?</info>'
+duels.npc.info-kit-slots.text: "<info-prefix/><primary><bold>Kit-Slots</bold></primary>\n<info-prefix/><info>Jeder hat </info><var>{default-slots}</var><info> Slots, mit Premium gibt es mehr. Du hast gerade </info><var>{slots}</var><info>.</info>\n<info-prefix/><info>Linksklick auf einen Slot speichert, Rechtsklick lädt, Shift + Rechtsklick löscht.</info>\n<info-prefix/><info>Umbenennen: </info><var>/kit rename \\<Slot> \\<Name></var>"
+duels.npc.info-layouts.title: '<primary><bold>❓ Layouts</bold></primary>'
+duels.npc.info-layouts.hint: '<info>Server-Kits umsortieren</info>'
+duels.npc.info-layouts.text: "<info-prefix/><primary><bold>Layouts</bold></primary>\n<info-prefix/><info>Die Kits der Queues sind für alle gleich, aber du bestimmst, wo die Items liegen.</info>\n<info-prefix/><info>Kits-NPC → Layouts → Modus wählen, Items verschieben, Speichern. Gilt ab dem nächsten Match.</info>"
+duels.npc.info-arenas.title: '<primary><bold>❓ Arenen</bold></primary>'
+duels.npc.info-arenas.hint: '<info>Wo wird gekämpft?</info>'
+duels.npc.info-arenas.text: "<info-prefix/><primary><bold>Arenen</bold></primary>\n<info-prefix/><info>Es gibt viele Arenen: Schnee, Wüste, Nether, Wald, Ozean-Tempel, Kolosseum, Crystal, Himmelsinseln und End.</info>\n<info-prefix/><info>In manchen Modi darfst du bauen, abbauen und sprengen (Crystal, TNT), aber nur innerhalb der Arena.</info>\n<info-prefix/><info>Jede Runde startet in einer frischen Kopie, alles ist wieder heil.</info>"
+duels.npc.info-spectate.title: '<primary><bold>❓ Zuschauen</bold></primary>'
+duels.npc.info-spectate.hint: '<info>Anderen beim Kämpfen zusehen</info>'
+duels.npc.info-spectate.text: "<info-prefix/><primary><bold>Zuschauen</bold></primary>\n<info-prefix/><info>Mit </info><var>/spectate \\<Spieler></var><info> schaust du ein laufendes Match an.</info>\n<info-prefix/><info>Zurück in die Lobby: </info><var>/leave</var><info>. Wer nicht zugeschaut werden will: </info><var>/duels toggle spectate</var>"
+duels.npc.info-after-match.title: '<primary><bold>❓ Nach dem Match</bold></primary>'
+duels.npc.info-after-match.hint: '<info>Inventar, Rematch, Historie</info>'
+duels.npc.info-after-match.text: "<info-prefix/><primary><bold>Nach dem Match</bold></primary>\n<info-prefix/><info>Im Chat siehst du das Ergebnis mit Elo-Änderung.</info>\n<info-prefix/><info>[Inventar] zeigt, womit jeder am Ende dastand. [Rematch] fordert deinen Gegner direkt noch einmal heraus ({rematch-seconds} Sekunden lang).</info>\n<info-prefix/><info>Alle deine Matches: </info><var>/duels history</var>"
+duels.npc.info-commands.title: '<primary><bold>❓ Befehle</bold></primary>'
+duels.npc.info-commands.hint: '<info>Alles auf einen Blick</info>'
+duels.npc.info-commands.text: "<info-prefix/><primary><bold>Befehle</bold></primary>\n<info-prefix/><var>/queue \\<Modus> [ranked]</var><spacer> · </spacer><var>/queue leave</var>\n<info-prefix/><var>/duel \\<Spieler></var><spacer> · </spacer><var>/leave</var><spacer> · </spacer><var>/kit</var>\n<info-prefix/><var>/spectate \\<Spieler></var><spacer> · </spacer><var>/duels stats [Spieler]</var>\n<info-prefix/><var>/duels history</var><spacer> · </spacer><var>/duels toggle</var><spacer> · </spacer><var>/duels help</var>"
+
+# Player commands
+duels.command.snapshot-expired: '<error-prefix/><error>Dieses Inventar ist nicht mehr verfügbar.</error>'
+duels.command.player-unknown: '<error-prefix/><error>Der Spieler </error><var>{player}</var><error> hat noch nie Duels gespielt.</error>'
+duels.command.settings-failed: '<error-prefix/><error>Die Einstellung konnte nicht gespeichert werden.</error>'
+duels.command.toggle.challenges-on: '<success-prefix/><success>Du nimmst wieder Herausforderungen an.</success>'
+duels.command.toggle.challenges-off: '<info-prefix/><info>Du nimmst keine Herausforderungen mehr an. Wieder an: </info><var>/duels toggle</var>'
+duels.command.toggle.spectate-on: '<success-prefix/><success>Andere dürfen dir wieder zuschauen.</success>'
+duels.command.toggle.spectate-off: '<info-prefix/><info>Niemand kann deinen Matches mehr zuschauen.</info>'
+duels.spectate.not-in-match: '<error-prefix/><var>{player}</var><error> ist gerade in keinem Match.</error>'
+duels.spectate.disabled: '<error-prefix/><var>{player}</var><error> möchte nicht, dass jemand zuschaut.</error>'
+duels.spectate.started: '<info-prefix/><info>Du schaust </info><var>{player}</var><info> zu. Zurück mit </info><var>/leave</var><info>.</info>'
+
+# Admin (/duelsadmin)
+duels.admin.state-on: '<success>spielbar</success>'
+duels.admin.state-off: '<error>nicht spielbar</error>'
+duels.admin.failed: '<error-prefix/><error>Fehlgeschlagen: </error><var>{error}</var>'
+duels.admin.player-only: '<error-prefix/><error>Das geht nur als Spieler (mit einem Item in der Hand).</error>'
+duels.admin.invalid-id: '<error-prefix/><error>Ids bestehen aus a-z, 0-9 und _ (höchstens 32 Zeichen).</error>'
+duels.admin.unknown-blueprint: '<error-prefix/><error>Den Blueprint </error><var>{id}</var><error> gibt es nicht.</error>'
+duels.admin.reloaded: '<success-prefix/><success>Config, Modi, Arenen, NPCs und Bestenlisten neu geladen.</success>'
+duels.admin.rating-reset: '<success-prefix/><success>Wertung von </success><var>{player}</var><success> zurückgesetzt (Modus </success><var>{mode}</var><success>).</success>'
+duels.admin.match-ended: '<success-prefix/><success>Das Match wurde ohne Wertung beendet.</success>'
+duels.admin.mode.list-empty: '<info-prefix/><info>Noch keine Modi. Anlegen: </info><var>/da mode create \<id></var>'
+duels.admin.mode.list-entry: '<info-prefix/><var>{id}</var><spacer> · </spacer><info>{name}</info><spacer> · </spacer>{state}<spacer> · {rules}</spacer>'
+duels.admin.mode.exists: '<error-prefix/><error>Den Modus </error><var>{id}</var><error> gibt es schon.</error>'
+duels.admin.mode.unknown: '<error-prefix/><error>Den Modus </error><var>{id}</var><error> gibt es nicht.</error>'
+duels.admin.mode.created: '<success-prefix/><success>Modus </success><var>{id}</var><success> angelegt. Stell dein Inventar zusammen und nutze </success><var>/da mode setkit {id}</var><success>.</success>'
+duels.admin.mode.saved: '<success-prefix/><success>Modus </success><var>{id}</var><success> gespeichert.</success>'
+duels.admin.mode.deleted: '<success-prefix/><success>Modus </success><var>{id}</var><success> gelöscht.</success>'
+duels.admin.mode.not-playable: '<warning-prefix/><warning>Modus </warning><var>{id}</var><warning> ist noch nicht spielbar: er braucht ein Kit (setkit) und muss aktiviert sein (enable).</warning>'
+duels.admin.mode.kit-hint: '<info-prefix/><info>Dein Inventar und deine Effekte sind jetzt das Kit. Das Item in deiner Hand wird das Icon.</info>'
+duels.admin.mode.invalid-rule: '<error-prefix/><error>Unbekannte Regel oder ungültiger Wert. Regeln: </error><var>{rules}</var>'
+duels.admin.arena.list-empty: '<info-prefix/><info>Noch keine Arenen. Anlegen: </info><var>/da arena create \<id> \<blueprint></var>'
+duels.admin.arena.list-entry: '<info-prefix/><var>{id}</var><spacer> · </spacer><info>{name}</info><spacer> · </spacer>{state}<spacer> · Tags: {tags}</spacer>'
+duels.admin.arena.exists: '<error-prefix/><error>Die Arena </error><var>{id}</var><error> gibt es schon.</error>'
+duels.admin.arena.unknown: '<error-prefix/><error>Die Arena </error><var>{id}</var><error> gibt es nicht.</error>'
+duels.admin.arena.building: '<info-prefix/><info>Baue Blueprint </info><var>{blueprint}</var><info>, das dauert einen Moment ...</info>'
+duels.admin.arena.created-blueprint: '<success-prefix/><success>Arena </success><var>{id}</var><success> gebaut, gespeichert und aktiviert.</success>'
+duels.admin.arena.created-empty: '<success-prefix/><success>Leere Arena </success><var>{id}</var><success> angelegt. Bearbeiten: </success><var>/da arena edit {id}</var>'
+duels.admin.arena.editing: "<info-prefix/><info>Du bearbeitest </info><var>{id}</var><info>. Bauen, dann:</info>\n<info-prefix/><var>/da arena setspawn 1|2|spectator</var><spacer> · </spacer><var>/da arena pos1|pos2</var><spacer> · </spacer><var>/da arena miny \\<y></var>\n<info-prefix/><var>/da arena tags \\<tags></var><spacer> · </spacer><var>/da arena save</var><spacer> · </spacer><var>/da arena close</var>"
+duels.admin.arena.not-editing: '<error-prefix/><error>Du bearbeitest gerade keine Arena.</error>'
+duels.admin.arena.updated: '<success-prefix/><success>Arena </success><var>{id}</var><success> aktualisiert.</success>'
+duels.admin.arena.corner-set: '<info-prefix/><info>Ecke {corner} gesetzt. Setze jetzt die andere Ecke.</info>'
+duels.admin.arena.saved: '<success-prefix/><success>Arena </success><var>{id}</var><success> gespeichert (Revision {revision}).</success>'
+duels.admin.arena.closed: '<success-prefix/><success>Arena gespeichert und geschlossen.</success>'
+duels.admin.arena.incomplete: '<error-prefix/><error>Arena </error><var>{id}</var><error> braucht zuerst zwei Spawns und Grenzen.</error>'
+duels.admin.arena.deleted: '<success-prefix/><success>Arena </success><var>{id}</var><success> gelöscht.</success>'
+duels.admin.arena.exported: '<success-prefix/><success>Exportiert nach </success><var>{file}</var>'
+duels.admin.lobby.updated: '<success-prefix/><success>Lobby aktualisiert.</success>'
+duels.admin.lobby.unknown-role: '<error-prefix/><error>Unbekannte NPC-Rolle </error><var>{role}</var>'
+duels.admin.lobby.building: '<info-prefix/><info>Baue die Lobby-Insel </info><var>{blueprint}</var><info> in der Void-Welt, das dauert einen Moment ...</info>'
+duels.admin.lobby.built: '<success-prefix/><success>Lobby gebaut: Spawn, Kit-Editor, {npcs} NPCs und {boards} Bestenlisten sind eingerichtet.</success>'
+
+# Leaderboard holograms
+duels.leaderboard.title.elo-global: '<primary><bold>🏆 Globale Elo</bold></primary>'
+duels.leaderboard.title.elo-mode: '<primary><bold>🏆 Elo · {mode}</bold></primary>'
+duels.leaderboard.title.wins: '<primary><bold>⚔ Ranked-Siege</bold></primary>'
+duels.leaderboard.title.wins-mode: '<primary><bold>⚔ Siege · {mode}</bold></primary>'
+duels.leaderboard.title.winstreak: '<primary><bold>🔥 Aktuelle Winstreak</bold></primary>'
+duels.leaderboard.title.best-winstreak: '<primary><bold>🔥 Beste Winstreak</bold></primary>'
+duels.leaderboard.title.unknown: '<primary><bold>{board}</bold></primary>'
+duels.leaderboard.entry: '<spacer>#{place} </spacer><var>{player}</var><spacer> · </spacer><info>{value}</info>'
+duels.leaderboard.footer: '<note>Nur Ranked zählt · jede Minute aktualisiert</note>'
+
+# Queues
+duels.queue.mode-unavailable: '<error-prefix/><error>Dieser Modus ist für </error>{type}<error> nicht verfügbar.</error>'
+duels.queue.no-arena: '<error-prefix/><error>Für diesen Modus gibt es gerade keine Arena.</error>'
+duels.queue.joined: '<success-prefix/><success>Du suchst jetzt ein </success><var>{type}-Match</var><success> in </success><var>{mode}</var><success>. Sobald ein passender Gegner da ist, geht es los.</success>'
+duels.queue.left: '<info-prefix/><info>Du hast die Warteschlange verlassen.</info>'
+duels.queue.not-queued: '<error-prefix/><error>Du bist in keiner Warteschlange.</error>'
+duels.queue.unknown-mode: '<error-prefix/><error>Den Modus </error><var>{mode}</var><error> gibt es nicht.</error>'
+duels.queue.action-bar: '<spacer>Suche {type} </spacer><var>{mode}</var><spacer> · {seconds}s · /queue leave oder rotes Glas</spacer>'

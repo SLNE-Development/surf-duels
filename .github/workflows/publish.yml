@@ -1,0 +1,216 @@
+name: Publish
+
+# The only workflow that publishes: surf-duels-api to reposilite, the plugin and microservice jars
+# to a GitHub release and the microservice image to ghcr.io.
+#
+# Runs only for version/* branches and v* tags; feat/* branches run build.yml instead.
+#
+# Order: tests, image, GitHub release, Maven artifact last, so a failed step leaves no Maven
+# version without release and image. A re-run of the same commit is allowed
+# (check-release-version.sh); a second commit with the same version= is refused.
+#
+# The image is built from surf-duels-microservice/Dockerfile, which the surf-microservice Gradle
+# plugin generates (generateMicroserviceDockerfile); it builds the jar itself inside Docker.
+#
+# Third-party actions are pinned to a commit; the comment names the release. Raise both together.
+on:
+  push:
+    branches:
+      - "version/**"
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/slne-development/surf-duels-microservice
+  RELEASE_JARS: >-
+    surf-duels-paper-*-all.jar
+    surf-duels-microservice-*-all.jar
+
+jobs:
+  build:
+    name: Build, test and collect
+    if: startsWith(github.ref, 'refs/heads/version/') || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      snapshot: ${{ steps.version.outputs.snapshot }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Read project version
+        id: version
+        shell: bash
+        run: |
+          version="$(sed -n 's/^version=//p' gradle.properties | tr -d '[:space:]')"
+          if [[ -z "$version" ]]; then
+            echo "::error::no version= in gradle.properties"
+            exit 1
+          fi
+          if [[ "$version" == *SNAPSHOT* ]]; then snapshot=true; else snapshot=false; fi
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "snapshot=$snapshot" >> "$GITHUB_OUTPUT"
+          echo "Version $version (snapshot: $snapshot)"
+
+      - name: Check that the version is free
+        run: bash .github/scripts/check-release-version.sh "${{ steps.version.outputs.version }}"
+
+      - name: Set up JDK
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build and test
+        run: ./gradlew build --no-scan --stacktrace
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-reports
+          path: "**/build/reports/tests/"
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Collect release jars
+        shell: bash
+        run: |
+          set -f # the patterns are for find, not for the shell
+          mkdir -p release-jars
+          for pattern in $RELEASE_JARS; do
+            match="$(find . -path "*/build/libs/$pattern" -type f | sort | head -n 1)"
+            if [[ -z "$match" ]]; then
+              echo "::error::no jar matches $pattern"
+              exit 1
+            fi
+            cp "$match" release-jars/
+          done
+          ls -l release-jars
+
+      - name: Upload release jars
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-jars
+          path: release-jars/
+          if-no-files-found: error
+          retention-days: 7
+
+  image:
+    name: Publish microservice image
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      - name: Log in to ghcr.io
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image tags
+        id: tags
+        shell: bash
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          SNAPSHOT: ${{ needs.build.outputs.snapshot }}
+        run: |
+          tags="$IMAGE:$VERSION"
+          if [[ "$SNAPSHOT" != "true" ]]; then
+            tags+=",$IMAGE:latest"
+          fi
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+
+      # The generated Dockerfile builds the jar with Gradle inside its first stage; the context is
+      # the repository root (.dockerignore keeps build output and secrets out).
+      - name: Build and push
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: surf-duels-microservice/Dockerfile
+          push: true
+          tags: ${{ steps.tags.outputs.tags }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ needs.build.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  release:
+    name: Publish release and artifacts
+    needs: [build, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Download release jars
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-jars
+          path: release-jars
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          tag_name: v${{ needs.build.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: Release ${{ needs.build.outputs.version }}
+          prerelease: ${{ needs.build.outputs.snapshot == 'true' }}
+          make_latest: ${{ needs.build.outputs.snapshot == 'true' && 'false' || 'true' }}
+          files: release-jars/*.jar
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+
+      - name: Set up JDK
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      # Last step, and the only one that sees the reposilite credentials.
+      - name: Publish surf-duels-api to reposilite
+        env:
+          SLNE_RELEASES_REPO_USERNAME: ${{ secrets.SLNE_RELEASES_REPO_USERNAME }}
+          SLNE_RELEASES_REPO_PASSWORD: ${{ secrets.SLNE_RELEASES_REPO_PASSWORD }}
+        run: ./gradlew --no-scan --stacktrace :surf-duels-api:publish

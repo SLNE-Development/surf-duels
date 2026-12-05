@@ -1,0 +1,12 @@
+.git
+.github
+.gradle
+.idea
+.kotlin
+.env
+**/build
+**/run
+**/out
+docs/
+.claude/
+**/.env
