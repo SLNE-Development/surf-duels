@@ -2,7 +2,6 @@ package dev.slne.surf.duels.microservice
 
 import com.google.auto.service.AutoService
 import dev.slne.surf.database.DatabaseApi
-import dev.slne.surf.database.libs.org.jetbrains.exposed.v1.core.Schema
 import dev.slne.surf.database.libs.org.jetbrains.exposed.v1.r2dbc.SchemaUtils
 import dev.slne.surf.database.libs.org.jetbrains.exposed.v1.r2dbc.transactions.suspendTransaction
 import dev.slne.surf.duels.core.common.DuelsInstance
@@ -22,9 +21,6 @@ class DuelsMicroservice : Microservice() {
 
     override suspend fun onBootstrap(args: List<String>) {
         suspendTransaction {
-            // surf-database selects SURF_DATABASE_SCHEMA as search_path but does not create it; without the schema
-            // PostgreSQL has nowhere to create the tables in ("no schema has been selected to create in").
-            SchemaUtils.createSchema(Schema(databaseSchema()))
             SchemaUtils.create(
                 DuelsPlayersTable,
                 DuelsRatingsTable,
@@ -47,12 +43,5 @@ class DuelsMicroservice : Microservice() {
     override suspend fun onDisable() {
         rabbitApi.disconnect()
         databaseApi.shutdown()
-    }
-
-    private fun databaseSchema(): String =
-        System.getenv("SURF_DATABASE_SCHEMA")?.trim()?.takeIf { it.isNotEmpty() } ?: DEFAULT_SCHEMA
-
-    private companion object {
-        const val DEFAULT_SCHEMA = "surf-duels"
     }
 }
