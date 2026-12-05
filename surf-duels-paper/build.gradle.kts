@@ -19,7 +19,7 @@ surfPaperPluginApi {
     serverDependencies {
         registerRequired("LuckPerms")
         registerRequired("surf-rabbitmq-paper")
-        registerRequired("surf-polar-paper")
+        registerRequired("surf-polar-paper-runtime-paper")
         registerRequired("MiniPlaceholders")
         registerRequired("surf-npc-paper")
         registerRequired("surf-core-paper")
