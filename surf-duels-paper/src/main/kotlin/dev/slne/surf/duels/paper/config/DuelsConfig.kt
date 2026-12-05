@@ -53,6 +53,8 @@ data class LobbyConfig(
     val spawn: ConfigLocation = ConfigLocation(world = DEFAULT_LOBBY_WORLD, y = 101.0),
     /** Players below this height in the lobby are sent back to the spawn. */
     val voidY: Int = 0,
+    /** The player whose skin the lobby NPCs wear, unless an NPC has its own skin. Empty shows the default skin. */
+    val npcSkin: String = "Technoblade",
 )
 
 @ConfigSerializable
@@ -133,7 +135,9 @@ data class LeaderboardDisplayConfig(
 @ConfigSerializable
 data class NpcConfig(
     val location: ConfigLocation = ConfigLocation(),
-    /** Optional Mojang skin texture value and signature; empty shows the default skin. */
+    /** Optional player whose skin this NPC wears; empty uses `lobby.npc-skin`. */
+    val skinName: String = "",
+    /** Optional Mojang skin texture value and signature; wins over [skinName] when set. */
     val skinValue: String = "",
     val skinSignature: String = "",
 )

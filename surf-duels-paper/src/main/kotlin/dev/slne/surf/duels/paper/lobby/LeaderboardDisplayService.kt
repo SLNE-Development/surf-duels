@@ -22,11 +22,13 @@ object LeaderboardDisplayService {
     private class Board(val key: String, val displays: Map<String, TextDisplay>)
 
     private val boards = mutableListOf<Board>()
+    private val tickets = ChunkTickets()
 
     fun spawnAll() {
         despawnAll()
         for (config in duelsConfig.leaderboards.displays) {
             val location = config.location.toLocation() ?: continue
+            tickets.hold(location)
             val displays = SurfTranslationsApi.languages.associateWith {
                 location.world.spawn(location, TextDisplay::class.java) { display ->
                     display.billboard = Display.Billboard.FIXED
@@ -46,6 +48,7 @@ object LeaderboardDisplayService {
     fun despawnAll() {
         boards.forEach { board -> board.displays.values.forEach { it.remove() } }
         boards.clear()
+        tickets.releaseAll()
     }
 
     fun show(player: Player) {

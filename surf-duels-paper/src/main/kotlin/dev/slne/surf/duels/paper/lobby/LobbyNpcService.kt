@@ -76,19 +76,27 @@ object LobbyNpcService : Listener {
     private class Spawned(val role: Role, val npc: Npc, val tags: Map<String, TextDisplay>)
 
     private val spawned = mutableListOf<Spawned>()
+    private val tickets = ChunkTickets()
+
+    /** Skins fetched by player name, so a respawn does not ask Mojang again. */
+    private val fetchedSkins = mutableMapOf<String, NpcSkin>()
 
     fun spawnAll() {
         despawnAll()
+        val pendingSkins = mutableListOf<Pair<Npc, String>>()
         for ((roleId, config) in duelsConfig.npcs) {
             val role = Role.of(roleId) ?: run {
                 plugin.logger.warning("Unknown lobby NPC '$roleId' in the config, skipped")
                 continue
             }
             val location = config.location.toLocation() ?: continue
-            val skin = if (config.skinValue.isNotBlank()) {
-                NpcSkin("duels", config.skinValue, config.skinSignature, objectSetOf(*NpcSkinPart.entries.toTypedArray()))
-            } else {
-                NpcSkin.empty()
+            tickets.hold(location)
+            val skinName = config.skinName.ifBlank { duelsConfig.lobby.npcSkin }.trim().lowercase()
+            val skin = when {
+                config.skinValue.isNotBlank() ->
+                    NpcSkin("duels", config.skinValue, config.skinSignature, objectSetOf(*NpcSkinPart.entries.toTypedArray()))
+
+                else -> fetchedSkins[skinName] ?: NpcSkin.empty()
             }
 
             val npc = runCatching {
@@ -107,8 +115,22 @@ object LobbyNpcService : Listener {
 
             role.hand?.let { npc.setEquipment(EquipmentSlot.HAND, ItemStack.of(it)) }
             spawned += Spawned(role, npc, spawnTags(role, location))
+            if (config.skinValue.isBlank() && skinName.isNotEmpty() && skinName !in fetchedSkins) pendingSkins += npc to skinName
         }
         plugin.server.onlinePlayers.forEach { showTags(it) }
+        if (pendingSkins.isNotEmpty()) applyFetchedSkins(pendingSkins)
+    }
+
+    /** Fetches the skins of [pending] by player name and puts them on the NPCs that are still spawned. */
+    private fun applyFetchedSkins(pending: List<Pair<Npc, String>>) = plugin.launch {
+        for (name in pending.map { it.second }.distinct()) {
+            val skin = runCatching { SurfNpcApi.fetchSkin(name) }
+                .onFailure { plugin.logger.warning("Could not fetch the NPC skin of '$name': ${it.message}") }
+                .getOrNull() ?: continue
+            fetchedSkins[name] = skin
+            pending.filter { (npc, skinName) -> skinName == name && spawned.any { it.npc === npc } }
+                .forEach { (npc, _) -> runCatching { npc.setSkinData(skin) } }
+        }
     }
 
     private fun spawnTags(role: Role, location: Location): Map<String, TextDisplay> {
@@ -149,6 +171,7 @@ object LobbyNpcService : Listener {
             entry.tags.values.forEach { it.remove() }
         }
         spawned.clear()
+        tickets.releaseAll()
     }
 
     @EventHandler
